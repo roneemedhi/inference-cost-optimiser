@@ -1,0 +1,12 @@
+{
+ "name": "inference-cost-optimiser",
+ "version": "1.1.0",
+ "private": false,
+ "type": "module",
+ "description": "Cut inference spend without hurting quality",
+ "scripts": {
+  "test": "node --test tests/*.test.mjs",
+  "start": "python3 -m http.server 8000"
+ },
+ "license": "MIT"
+}

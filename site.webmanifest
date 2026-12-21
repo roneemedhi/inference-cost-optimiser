@@ -1,0 +1,16 @@
+{
+ "name": "Inference Cost Optimiser",
+ "short_name": "Inference Cost Optimiser",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#E8F6FF",
+ "theme_color": "#E8F6FF",
+ "icons": [
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
