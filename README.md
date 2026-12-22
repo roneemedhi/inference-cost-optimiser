@@ -36,5 +36,5 @@ https://productbyronee.me
 MIT
 
 
-## Design, v1.2.0
-Unique finops archetype with a live interactive stage (FinOps waterfall), distinct navigation, hero, dashboard composition, chart style and motion. Free, on-device, no payments.
+## Design, v2.0.0
+Bespoke design system: premium fintech glass, sticky calculator, cost waterfall. Anti-slop art direction, distinct first-viewport silhouette and page architecture, purposeful motion with reduced-motion support, dark/light, English/Hindi/Spanish.

@@ -1,5 +1,5 @@
 
-/* v1.2.0 archetype stage + unique layout */
+/* stage components (functional, shared) */
 .stage{margin:8px 0 4px;scroll-margin-top:120px}
 #dashboard,#atlas,#about{scroll-margin-top:110px}
 .stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
@@ -113,12 +113,36 @@
 .gauge b{position:relative;display:flex;height:100%;align-items:center;justify-content:center}
 @media(max-width:760px){.mission{grid-template-columns:1fr}.lane{grid-template-columns:64px 1fr}.perm-grid{grid-template-columns:minmax(92px,1.4fr) repeat(4,.7fr)}.stage-body{padding:14px}}
 @media(prefers-reduced-motion:reduce){.ticker span,.cursor,.token{animation:none!important}.plane,.gauge i{transition:none!important}}
-/* finops layout variant */
-:root{--radius:22px}
-body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background-image:radial-gradient(60% 50% at 80% 0%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%);}
-.card{border-radius:22px}
-@media(max-width:760px){header{border-radius:24px;margin:8px}}
-header{top:12px;margin:12px auto 0;max-width:1180px;border:1px solid var(--line);border-radius:999px}header .wrap{padding:0 22px}
-.hero{grid-template-columns:1.05fr .95fr}.heroart{transform:translateY(34px) rotate(-1.2deg);box-shadow:0 26px 50px rgba(0,0,0,.18)}.stage{margin-top:52px}@media(max-width:900px){.hero{grid-template-columns:1fr}.heroart{transform:none}}
-.bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 45%,#fff),var(--accent))}
-.term{border-radius:var(--radius);min-height:104px;background:linear-gradient(150deg,var(--surface),color-mix(in srgb,var(--accent) 14%,var(--surface)))}
+
+/* v2.0.0 bespoke design system (anti-slop: silhouette first) */
+body{font-family:var(--v2font)}
+.heroart{animation:none}.score{animation:none}.card,.term{animation:none}
+.btn.primary{background-image:none}.btn.primary:hover{animation:none}
+.stage{scroll-margin-top:96px}#dashboard,#atlas,#about{scroll-margin-top:96px}
+.v2-banner{font-family:var(--v2font)}
+@media(max-width:760px){.hero{padding-top:26px}.stage-body{padding:14px}h1{font-size:clamp(2rem,10vw,3rem)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* v2 design system: inference-cost-optimiser */
+:root{--bg:#eef7f4;--ink:#0b2e2a;--accent:#0e9594;--accent-ink:#ffffff;--surface:rgba(255,255,255,.78);--card:rgba(255,255,255,.66);--muted:#4c6f6a;--line:#c8e2dc;--v2font:'Segoe UI',system-ui,-apple-system,sans-serif}
+[data-theme=dark]{--bg:#06231f;--ink:#e2f5f0;--accent:#2dd4bf;--accent-ink:#03211c;--surface:rgba(16,52,47,.85);--card:rgba(13,44,40,.8);--muted:#9fc6bd;--line:#1e4a43}
+
+body{background:linear-gradient(150deg,#dff3ec 0,#eef7f4 42%,#e3ecfb 100%)}
+header{background:rgba(255,255,255,.55);backdrop-filter:blur(16px);border:0;box-shadow:0 10px 34px rgba(11,46,42,.08)}
+main.wrap{max-width:1240px}.v2-banner{letter-spacing:.26em;font-size:.72rem;font-weight:800;color:var(--accent);padding:22px 0 2px}
+.hero{grid-template-columns:1.15fr .85fr;padding:30px 0 16px}.hero h1{font-size:clamp(2.8rem,6vw,5rem)}
+.heroart{border-radius:34px;min-height:320px;background:linear-gradient(150deg,#0b2e2a,#0e9594);box-shadow:0 34px 70px rgba(14,149,148,.32)}
+.stage-body{border-radius:30px;background:rgba(255,255,255,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 60px rgba(11,46,42,.13)}
+.card{border-radius:26px;background:rgba(255,255,255,.66);backdrop-filter:blur(12px);box-shadow:0 18px 44px rgba(11,46,42,.10)}
+@media(min-width:1024px){#dashboard .span4{position:sticky;top:96px;align-self:start}}
+#dashboard .span4{grid-column:span 4}#dashboard .span8{grid-column:span 8}
+.btn{border-radius:999px}.chip{background:rgba(255,255,255,.8)}
+.term{border-radius:20px;background:rgba(255,255,255,.72)}.kpi{border-radius:20px;background:rgba(255,255,255,.8)}
+.gauge{height:56px}.wf-track i{border-radius:14px 14px 0 0}
+
+/* v2 QA fixes */
+.v2-banner{overflow-wrap:anywhere}
+@media(max-width:900px){.hero{grid-template-columns:1fr!important}.heroart{min-height:220px}}
+@media(max-width:480px){.brand{letter-spacing:.02em}.v2-banner{letter-spacing:.14em}header .wrap{padding:0 12px}}
+
+@media(max-width:900px){#dashboard .span4,#dashboard .span8,#dashboard .span12{grid-column:span 12!important}}
