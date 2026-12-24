@@ -2,8 +2,8 @@
 
 Cut inference spend without hurting quality.
 
-## Live Production App
-https://inferencecost.productbyronee.me/
+🚀 **Live Interactive Demo:** [Launch App](https://inferencecost.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Who it helps
 AI teams and founders. Token bills grow faster than revenue, routing and caching are guesswork.
