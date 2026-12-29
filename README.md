@@ -9,6 +9,8 @@ Token bills grow faster than revenue, and routing and caching decisions are usua
 
 ![Inference Cost Optimiser showing Cut inference spend without hurting quality, with verdict and FinOps waterfall](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Who it is for
 
 AI founders, product teams and FinOps owners whose inference bill has become a line item worth managing.
