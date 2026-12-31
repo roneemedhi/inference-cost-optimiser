@@ -146,3 +146,28 @@ main.wrap{max-width:1240px}.v2-banner{letter-spacing:.26em;font-size:.72rem;font
 @media(max-width:480px){.brand{letter-spacing:.02em}.v2-banner{letter-spacing:.14em}header .wrap{padding:0 12px}}
 
 @media(max-width:900px){#dashboard .span4,#dashboard .span8,#dashboard .span12{grid-column:span 12!important}}
+
+/* Batch 6 UI/UX audit, 31 Dec 2026 */
+:root{color-scheme:light;--bg:#e8f6ff;--ink:#07304d;--accent:#0077a8;--accent-ink:#ffffff;--surface:#ffffff;--card:#ffffff;--muted:#2f5875;--line:#6f9ab5}
+[data-theme="dark"]{color-scheme:dark;--bg:#0a1620;--ink:#eaf6ff;--accent:#38c8f0;--accent-ink:#04222e;--surface:#122634;--card:#0f2231;--muted:#b9d6e8;--line:#4a718c}
+body{background:var(--bg);color:var(--ink)}
+.card,.panel,.stage-body,.kpi,.term,.lane,.bp-node{background:var(--card);color:var(--ink)}
+.btn,.chip,.stage-chip,.stage-tag,select,input[type=search],input[type=number]{min-height:48px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);background-image:none}
+.chip{min-height:48px}
+.navlinks a,footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.muted,.term small,th{color:var(--muted)}
+.v2-banner,.eyebrow{color:var(--muted)!important}
+header{background:var(--bg)!important;color:var(--ink)}
+.chip{background:var(--surface)!important;color:var(--ink)!important}
+.lane{grid-template-columns:minmax(76px,auto) minmax(0,1fr)!important;background:var(--card)!important}
+.lane-name{white-space:nowrap;font-size:.82rem;letter-spacing:.02em}
+section[id],main[id]{scroll-margin-top:170px}
+.bar-row{grid-template-columns:minmax(0,150px) minmax(0,1fr) 64px}
+@media(max-width:900px){.bar-row{grid-template-columns:minmax(0,110px) minmax(0,1fr) 54px}}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.card,.kpi,.term,.field,.stage-body{min-width:0;overflow-wrap:break-word}
+table{min-width:min(560px,100%)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

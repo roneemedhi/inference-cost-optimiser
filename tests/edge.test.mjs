@@ -1,0 +1,16 @@
+import assert from "node:assert";
+import { CONFIG, compute, clamp, clampNumber, sanitizeValues } from "../src/logic.js";
+assert.equal(clampNumber(2000000), 1000000);
+assert.equal(clampNumber(-50), 0);
+assert.equal(clampNumber("nope"), 0);
+assert.equal(clamp(Infinity, 0, 100), 0);
+const wild = {};
+for (const f of CONFIG.fields) wild[f.k] = f.t === "select" ? "junk" : 2000000;
+const r = compute(wild);
+assert.ok(Number.isFinite(r.score) && r.score >= 0 && r.score <= 100);
+assert.ok(r.notes.length >= 1, "limits explained, not silent");
+for (const f of CONFIG.fields) if (f.t !== "select") assert.ok(r.values[f.k] <= Math.min(1000000, f.mx) && r.values[f.k] >= f.mn);
+const junk = compute(null);
+assert.ok(Number.isFinite(junk.score));
+assert.ok(Number.isFinite(compute({}).score));
+console.log("inference-cost-optimiser edge tests passed");
