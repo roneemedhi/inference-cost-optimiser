@@ -19,6 +19,7 @@ function render(){
   $("#chart").innerHTML=r.series.map(s=>`<div class="bar-row"><span>${esc(s[0])}</span><div class="bar" role="img" aria-label="${esc(s[0])} ${Math.round(clamp(s[1],0,100))} of 100"><i style="width:${clamp(s[1],0,100)}%"></i></div><b>${Math.round(clamp(s[1],0,100))}/100</b></div>`).join("");
   $("#rows").innerHTML=r.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
   $("#recs").innerHTML=r.recs.map(x=>`<li>${esc(x)}</li>`).join("");
+  const cn=$("#clamp-note");if(cn&&(r.notes||[]).length)cn.textContent=r.notes.join(" ");
   safeStore(localStorage,CONFIG.repo,serializeState(state));
   window.__result=r;document.dispatchEvent(new CustomEvent("app:result",{detail:r}));
 }
@@ -33,6 +34,7 @@ function buildFields(){
     const f=CONFIG.fields.find(x=>x.k===el.dataset.k);
     state[el.dataset.k]=validateField(f,el.value);
     el.setAttribute("aria-invalid",String(state[el.dataset.k]!==el.value&&f.t!=="select"));
+    const cn2=$("#clamp-note");if(cn2&&f.t!=="select"&&Number(el.value)!==state[el.dataset.k])cn2.textContent=f.l+" was limited to "+state[el.dataset.k]+" (allowed "+f.mn+" to "+f.mx+" in this planner).";
     const lab=$("#v-"+el.dataset.k);if(lab)lab.textContent=el.value+f.u;
     render();
   }));
@@ -78,11 +80,14 @@ function init(){
   $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(reportText());$("#copy").textContent="Copied"}catch(e){$("#copy").textContent="Copy failed"}});
   $("#sample").addEventListener("click",()=>{state={...CONFIG.defaults};buildFields();render()});
   $("#reset").addEventListener("click",()=>{state={...CONFIG.defaults};localStorage.removeItem(CONFIG.repo);buildFields();render()});
+  const syncTheme=()=>{const dark=document.documentElement.dataset.theme==="dark";const b=$("#theme");b.textContent=dark?"Light":"Dark";b.setAttribute("aria-pressed",String(dark));b.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme")};
   $("#theme").addEventListener("click",()=>{
     const cur=document.documentElement.dataset.theme==="dark"?"light":"dark";
-    document.documentElement.dataset.theme=cur;localStorage.setItem(CONFIG.repo+"-theme",cur);
+    document.documentElement.dataset.theme=cur;document.documentElement.style.colorScheme=cur;
+    try{localStorage.setItem(CONFIG.repo+":theme",cur);localStorage.setItem(CONFIG.repo+"-theme",cur)}catch(e){}
+    syncTheme();
   });
-  const savedTheme=localStorage.getItem(CONFIG.repo+"-theme");if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+  syncTheme();
   $("#lang").addEventListener("change",e=>{
     const d=I18N[e.target.value]||I18N.en;
     $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});
